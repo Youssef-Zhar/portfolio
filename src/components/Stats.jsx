@@ -52,10 +52,9 @@ const StatCard = ({ value, label, delay, color }) => (
 
 const Stats = () => {
   const stats = [
-    { value: "2+", label: "Ans d'Expérience", color: "from-accent-blue to-transparent" },
-    { value: "3+", label: "Projets Terminés", color: "from-accent-purple to-transparent" },
-    { value: "99%", label: "Score Performance", color: "from-emerald-500 to-transparent" },
-    { value: "100%", label: "Satisfaction Client", color: "from-amber-500 to-transparent" }
+    { value: "3", label: "Projets présentés", color: "from-accent-blue to-transparent" },
+    { value: "1", label: "Stage professionnel", color: "from-accent-purple to-transparent" },
+    { value: "2026", label: "Diplôme DTS", color: "from-emerald-500 to-transparent" }
   ];
 
   return (
