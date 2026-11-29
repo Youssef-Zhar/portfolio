@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, MapPin, Mail, MessageSquare, Phone } from 'lucide-react';
+import { Send, MapPin, Mail } from 'lucide-react';
 
 const InputField = ({ label, name, type = "text", value, onChange, required = true }) => {
   const [focused, setFocused] = useState(false);
@@ -47,7 +47,7 @@ const Contact = () => {
   const [status, setStatus] = useState("idle"); // idle, submitting, success, error
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setFormData((current) => ({ ...current, [e.target.name]: e.target.value }));
   };
 
   const handleSubmit = async (e) => {
@@ -62,7 +62,7 @@ const Contact = () => {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "f876804c-d8de-4cde-9965-003e943c4719",
+          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
           ...formData,
           from_name: formData.name, // Helpful for Web3Forms
           subject: `Nouveau message de ${formData.name}: ${formData.subject}`
@@ -117,15 +117,7 @@ const Contact = () => {
               </div>
             </a>
 
-            <a href="https://wa.me/yournumber" className="flex items-center gap-6 p-6 glass-card rounded-3xl border border-white/5 hover:border-emerald-500/30 transition-all group">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-black transition-all">
-                <MessageSquare size={24} />
-              </div>
-              <div>
-                <p className="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold">WhatsApp Business</p>
-                <p className="text-lg font-bold text-white">Démarrer une discussion</p>
-              </div>
-            </a>
+
 
             <div className="flex items-center gap-6 p-6 glass-card rounded-3xl border border-white/5">
               <div className="w-14 h-14 rounded-2xl bg-accent-purple/10 flex items-center justify-center text-accent-purple">
@@ -133,7 +125,7 @@ const Contact = () => {
               </div>
               <div>
                 <p className="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold">Localisation</p>
-                <p className="text-lg font-bold text-white">Maroc, Skhirate</p>
+                <p className="text-lg font-bold text-white">Maroc</p>
               </div>
             </div>
           </div>
