@@ -36,17 +36,17 @@ try {
     assert.equal(home.text.includes('Interactivité 3D'), false, 'Removed 3D copy must not remain');
   }
 
-  await page.setRequestInterception(true);
-  page.on('request', async (request) => {
-    if (request.url().endsWith('/api/contact')) {
-      await request.respond({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify({ success: true }),
-      });
-    } else {
-      await request.continue();
-    }
+  await page.evaluateOnNewDocument(() => {
+    const originalFetch = window.fetch.bind(window);
+    window.fetch = (input, init) => {
+      if (typeof input === 'string' && input === '/api/contact') {
+        return Promise.resolve(new Response(JSON.stringify({ success: true }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }));
+      }
+      return originalFetch(input, init);
+    };
   });
 
   await page.setViewport({ width: 1440, height: 900 });
