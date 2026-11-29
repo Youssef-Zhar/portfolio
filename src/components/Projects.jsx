@@ -181,7 +181,7 @@ const Projects = () => {
           rel="noreferrer"
           className="inline-flex items-center gap-3 px-12 py-5 border border-white/10 rounded-full font-black text-xs tracking-widest hover:border-accent-blue transition-all"
         >
-          MON PROFIL GITHUB <Github size={20} />
+          MON PROFIL GITHUB <ExternalLink size={20} />
         </a>
       </div>
     </section>
