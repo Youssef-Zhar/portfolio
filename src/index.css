@@ -6,12 +6,7 @@
   --font-orbitron: "Orbitron", sans-serif;
   --font-inter: "Inter", sans-serif;
   
-  --animate-gradient-x: gradient-x 3s linear infinite;
-  @keyframes gradient-x {
-    0% { background-position: 0% 50% }
-    100% { background-position: 200% 50% }
-  }
-}
+ }
 
 @layer utilities {
   .mask-gradient {
@@ -84,8 +79,12 @@
 
 
 @keyframes gradient-x {
-  0% { background-position: 0% 50% }
-  100% { background-position: 200% 50% }
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@utility animate-gradient-x {
+  animation: gradient-x 3s linear infinite;
 }
 
 /* Custom Scrollbar Premium */
