@@ -194,7 +194,8 @@ const Resume = () => {
                     <h3 className="text-base font-bold uppercase tracking-tight">ISTA Témara</h3>
                     <span className="text-[11px] font-sans text-gray-400 italic">2024 – 2026</span>
                   </div>
-                  <p className="text-[13px] text-gray-700">Développement Digital – Option Full Stack</p>
+                  <p className="text-[13px] text-gray-700">DTS Développement Digital – Option Développement Web Full-Stack</p>
+                  <p className="text-[11px] text-gray-500">Moyenne finale : 15,69/20</p>
                 </div>
                 <div>
                   <div className="flex justify-between items-baseline mb-1">
