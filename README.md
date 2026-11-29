@@ -2,7 +2,7 @@
 
 Portfolio personnel de **Youssef Zhar**, développeur Web Full-Stack junior basé au Maroc. Le site présente mon parcours, mes compétences, mes projets et mes coordonnées.
 
-🌐 **Portfolio en ligne :** https://portfolio-beta-one-jyc1duefh7.vercel.app/
+🌐 **Portfolio en ligne :** https://portfolio-beta-one-jyc1duefh6.vercel.app/
 
 ## Présentation
 
@@ -48,7 +48,7 @@ npm run preview
 
 ## Liens
 
-- **Portfolio :** https://portfolio-beta-one-jyc1duefh7.vercel.app/
+- **Portfolio :** https://portfolio-beta-one-jyc1duef6.vercel.app/
 - **GitHub :** https://github.com/Youssef-Zhar
 - **LinkedIn :** https://linkedin.com/in/youssef-zhar-a758853aa/
 
