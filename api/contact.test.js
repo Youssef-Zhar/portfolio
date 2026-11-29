@@ -4,7 +4,7 @@ import process from 'node:process';
 import handler from './contact.js';
 
 const envNames = ['WEB3FORMS_ACCESS_KEY', 'UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN'];
-const originalFetch = global.fetch;
+const originalFetch = globalThis.fetch;
 
 function makeResponse() {
   return {
@@ -37,7 +37,7 @@ function setEnvironment(values = {}) {
 }
 
 test('rejects methods other than POST', async (t) => {
-  t.after(() => { global.fetch = originalFetch; setEnvironment(); });
+  t.after(() => { globalThis.fetch = originalFetch; setEnvironment(); });
   setEnvironment();
   const res = makeResponse();
   await handler(makeRequest({}, 'GET'), res);
@@ -46,14 +46,14 @@ test('rejects methods other than POST', async (t) => {
 });
 
 test('validates fields before consuming a rate-limit slot', async (t) => {
-  t.after(() => { global.fetch = originalFetch; setEnvironment(); });
+  t.after(() => { globalThis.fetch = originalFetch; setEnvironment(); });
   setEnvironment({
     WEB3FORMS_ACCESS_KEY: 'test-key',
     UPSTASH_REDIS_REST_URL: 'https://redis.example',
     UPSTASH_REDIS_REST_TOKEN: 'redis-token',
   });
   let calls = 0;
-  global.fetch = async () => { calls += 1; throw new Error('fetch should not run'); };
+  globalThis.fetch = async () => { calls += 1; throw new Error('fetch should not run'); };
   const res = makeResponse();
   await handler(makeRequest({ ...validBody, email: 'not-an-email' }), res);
   assert.equal(res.statusCode, 400);
@@ -61,10 +61,10 @@ test('validates fields before consuming a rate-limit slot', async (t) => {
 });
 
 test('fails closed when Redis is not configured', async (t) => {
-  t.after(() => { global.fetch = originalFetch; setEnvironment(); });
+  t.after(() => { globalThis.fetch = originalFetch; setEnvironment(); });
   setEnvironment({ WEB3FORMS_ACCESS_KEY: 'test-key' });
   let calls = 0;
-  global.fetch = async () => { calls += 1; throw new Error('fetch should not run'); };
+  globalThis.fetch = async () => { calls += 1; throw new Error('fetch should not run'); };
   const res = makeResponse();
   await handler(makeRequest(validBody), res);
   assert.equal(res.statusCode, 503);
@@ -72,14 +72,14 @@ test('fails closed when Redis is not configured', async (t) => {
 });
 
 test('blocks a request after the IP rate limit is reached', async (t) => {
-  t.after(() => { global.fetch = originalFetch; setEnvironment(); });
+  t.after(() => { globalThis.fetch = originalFetch; setEnvironment(); });
   setEnvironment({
     WEB3FORMS_ACCESS_KEY: 'test-key',
     UPSTASH_REDIS_REST_URL: 'https://redis.example',
     UPSTASH_REDIS_REST_TOKEN: 'redis-token',
   });
   let calls = 0;
-  global.fetch = async () => {
+  globalThis.fetch = async () => {
     calls += 1;
     return { ok: true, json: async () => ({ result: 6 }) };
   };
@@ -90,14 +90,14 @@ test('blocks a request after the IP rate limit is reached', async (t) => {
 });
 
 test('forwards a valid request after Redis accepts it', async (t) => {
-  t.after(() => { global.fetch = originalFetch; setEnvironment(); });
+  t.after(() => { globalThis.fetch = originalFetch; setEnvironment(); });
   setEnvironment({
     WEB3FORMS_ACCESS_KEY: 'test-key',
     UPSTASH_REDIS_REST_URL: 'https://redis.example',
     UPSTASH_REDIS_REST_TOKEN: 'redis-token',
   });
   const calls = [];
-  global.fetch = async (url, options) => {
+  globalThis.fetch = async (url, options) => {
     calls.push({ url, options });
     if (url === 'https://redis.example') {
       return { ok: true, json: async () => ({ result: 1 }) };
