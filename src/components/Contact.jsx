@@ -113,7 +113,7 @@ const Contact = () => {
         >
           <h3 className="text-3xl font-black mb-8 uppercase tracking-widest">Travaillons <span className="text-accent-blue font-light italic">Ensemble</span></h3>
           <p className="text-gray-400 mb-12 text-lg font-light leading-relaxed">
-            Vous avez une idée visionnaire ? Un projet complexe ? Ou simplement besoin d'une expertise technique de haut niveau ?
+            Vous avez une idée visionnaire ? Un projet complexe ? Ou souhaitez-vous échanger sur un projet web ?
             Je peux vous accompagner dans la réalisation de vos projets web avec les compétences que je développe en frontend et backend.
           </p>
 
@@ -158,7 +158,7 @@ const Contact = () => {
               <div className="w-20 h-20 bg-accent-blue/20 rounded-full flex items-center justify-center mx-auto mb-8 text-accent-blue">
                 <Send size={40} />
               </div>
-              <h3 className="text-2xl font-black uppercase tracking-widest mb-4">Message Envoyé !</h3>
+              <h3 className="text-2xl font-black uppercase tracking-widest mb-4">Demande prise en charge</h3>
               <p className="text-gray-400 mb-8">Votre demande a bien été prise en charge par le service de formulaire. Je vous répondrai dans les plus brefs délais.</p>
               <button
                 onClick={() => setStatus("idle")}
