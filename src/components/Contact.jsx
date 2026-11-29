@@ -52,6 +52,10 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!import.meta.env.VITE_WEB3FORMS_ACCESS_KEY) {
+      setStatus("error");
+      return;
+    }
     setStatus("submitting");
 
     try {
