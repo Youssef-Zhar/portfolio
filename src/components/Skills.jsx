@@ -92,12 +92,12 @@ const Skills = () => {
       skills: ["PHP", "Laravel", "Node.js", "Express", "REST API"]
     },
     {
-      title: "Conception & Bases de Données / Cloud",
+      title: "Bases de données & conception",
       icon: Database,
       skills: ["MySQL", "MongoDB", "UML", "Figma", "Docker"]
     },
     {
-      title: "Outils & DevOps",
+      title: "Outils & collaboration",
       icon: Terminal,
       skills: [
         "Git", "GitHub", "GitLab", "Postman", "Bootstrap"
@@ -126,7 +126,6 @@ const Skills = () => {
            <span className="text-sm font-orbitron tracking-widest font-bold">NODE.JS</span>
            <span className="text-sm font-orbitron tracking-widest font-bold">LARAVEL</span>
            <span className="text-sm font-orbitron tracking-widest font-bold">DOCKER</span>
-           <span className="text-sm font-orbitron tracking-widest font-bold">CI/CD</span>
            <span className="text-sm font-orbitron tracking-widest font-bold">UML</span>
         </div>
       </div>
