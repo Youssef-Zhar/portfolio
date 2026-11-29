@@ -56,8 +56,13 @@ try {
   await page.type('input[name="email"]', 'test@example.com');
   await page.type('input[name="subject"]', 'Browser smoke test');
   await page.type('textarea[name="message"]', 'This is a test message for the contact form.');
+  const formIsValid = await page.$eval('#contact form', (form) => form.checkValidity());
+  assert.equal(formIsValid, true, 'Contact form fields should pass browser validation');
+  const apiResponse = page.waitForResponse((response) => response.url().endsWith('/api/contact'), { timeout: 15000 });
   await page.click('#contact form button[type="submit"]');
-  await page.waitForFunction(() => document.body.innerText.includes('Demande prise en charge'));
+  const response = await apiResponse;
+  assert.equal(response.status(), 200, 'Contact API mock should accept the form request');
+  await page.waitForFunction(() => document.body.innerText.includes('Demande prise en charge'), { timeout: 10000 });
 
   await page.setViewport({ width: 1440, height: 1000 });
   await page.goto('http://127.0.0.1:4173/cv', { waitUntil: 'domcontentloaded' });
