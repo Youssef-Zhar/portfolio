@@ -21,6 +21,8 @@ jobs:
         run: npm ci
       - name: Run ESLint
         run: npm run lint
+      - name: Test contact API
+        run: npm run test:api
       - name: Build production bundle
         run: npm run build
       - name: Start local preview
