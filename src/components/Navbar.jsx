@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion as Motion } from 'framer-motion';
 import { ChevronDown, Code2, Layout, Cpu, Briefcase, Mail, Compass, Zap, FileText, Menu, X, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -52,7 +52,7 @@ const NavItem = ({ title, items, onNavigate }) => {
       </button>
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, y: 10, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
@@ -78,7 +78,7 @@ const NavItem = ({ title, items, onNavigate }) => {
                 <a key={item.label} href={item.href} onClick={onNavigate} className="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-colors">{content}</a>
               );
             })}
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
     </div>
@@ -117,7 +117,7 @@ const Navbar = () => {
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -135,7 +135,7 @@ const Navbar = () => {
                 );
               })}
             </div>
-          </motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
     </nav>
