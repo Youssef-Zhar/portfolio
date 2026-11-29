@@ -67,7 +67,12 @@ try {
   assert.ok(cvText.includes('DTS Développement Digital'), 'CV should display the diploma title');
 
   await page.emulateMediaType('print');
-  const pdf = await page.pdf({ format: 'A4', printBackground: true });
+  const pdf = await page.pdf({
+    path: 'public/CV_Youssef_Zhar.pdf',
+    format: 'A4',
+    printBackground: true,
+    margin: { top: '0px', right: '0px', bottom: '0px', left: '0px' },
+  });
   assert.ok(pdf.length > 5000, 'CV should render to a non-empty A4 PDF');
 
   assert.deepEqual(pageErrors, [], 'Browser should not report uncaught page errors');
