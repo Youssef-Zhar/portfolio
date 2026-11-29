@@ -92,17 +92,19 @@ const Skills = () => {
       skills: ["Node.js", "Laravel", "PHP", "REST API", "AUTH (JWT)"]
     },
     {
-      title: "Conception & Bases de Données / Cloud",
+      title: "Conception & Bases de données",
       icon: Database,
-      skills: ["UML", "Figma", "MySQL", "MongoDB", "Docker", "Cloud", "Microservices"]
+      skills: ["UML", "Figma", "MySQL", "MongoDB", "Docker"]
     },
     {
-      title: "Outils & DevOps",
+      title: "Outils & collaboration",
       icon: Terminal,
-      skills: [
-        "Git", "SonarQube", "SonarScanner", "CI/CD", "DevOps", 
-        "Jira", "GitHub", "GitLab", "Postman", "Python", "Word", "Excel"
-      ]
+      skills: ["Git", "SonarQube", "SonarScanner", "Jira", "GitHub", "GitLab", "Postman", "Python", "Word", "Excel"]
+    },
+    {
+      title: "En cours d’apprentissage",
+      icon: Layers,
+      skills: ["Cloud", "Microservices", "CI/CD", "DevOps"]
     }
   ];
 
@@ -127,7 +129,6 @@ const Skills = () => {
            <span className="text-sm font-orbitron tracking-widest font-bold">NODE.JS</span>
            <span className="text-sm font-orbitron tracking-widest font-bold">LARAVEL</span>
            <span className="text-sm font-orbitron tracking-widest font-bold">DOCKER</span>
-           <span className="text-sm font-orbitron tracking-widest font-bold">CI/CD</span>
            <span className="text-sm font-orbitron tracking-widest font-bold">UML</span>
         </div>
       </div>
