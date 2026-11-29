@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Code, Palette, FileJson, Atom, Cpu, Database, Layout, Terminal, Globe, Box, Binary } from 'lucide-react';
 
 const SkillIcon = ({ name }) => {
@@ -30,7 +30,7 @@ const SkillIcon = ({ name }) => {
 };
 
 const SkillGroup = ({ title, icon: Icon, skills, delay }) => (
-  <motion.div
+  <Motion.div
     initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.8, delay }}
@@ -48,7 +48,7 @@ const SkillGroup = ({ title, icon: Icon, skills, delay }) => (
 
     <div className="flex flex-wrap gap-3 grow items-start">
       {skills.map((skill, i) => (
-        <motion.div
+        <Motion.div
           key={skill}
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -62,10 +62,10 @@ const SkillGroup = ({ title, icon: Icon, skills, delay }) => (
           <span className="text-xs font-medium text-gray-300 uppercase tracking-widest group-hover/badge:text-white transition-colors">
             {skill}
           </span>
-        </motion.div>
+        </Motion.div>
       ))}
     </div>
-  </motion.div>
+  </Motion.div>
 );
 
 const Skills = () => {
