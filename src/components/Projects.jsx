@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { Github, Trophy, Lightbulb, Target, ArrowUpRight } from 'lucide-react';
+import { ExternalLink, Trophy, Lightbulb, Target, ArrowUpRight } from 'lucide-react';
 
 const ProjectCard = ({ title, category, problem, solution, result, tags, link, index }) => {
   const x = useMotionValue(0);
