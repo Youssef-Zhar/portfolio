@@ -35,7 +35,7 @@ npm install
 npm run dev
 ```
 
-Vite affiche l'adresse locale dans le terminal.
+Vite affiche l'adresse locale dans le terminal. Cette commande sert à vérifier l’interface frontend ; les fonctions serveur `/api` ne sont pas exécutées par Vite seul. Pour tester le formulaire localement avec sa fonction backend, installez/ouvrez le Vercel CLI et lancez `npx vercel dev` à la racine du projet avec les variables d’environnement configurées.
 
 Pour activer le formulaire de contact, configurez ces variables côté serveur (fichier `.env.local` en local et Environment Variables dans Vercel) :
 
