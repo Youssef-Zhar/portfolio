@@ -105,7 +105,7 @@ const Contact = () => {
 
       <div className="mb-20 text-center">
         <h2 className="text-4xl md:text-7xl font-black mb-6 uppercase tracking-tighter">Parlons de <span className="text-accent-blue">Projet</span></h2>
-        <p className="text-gray-500 uppercase tracking-[0.4em] text-xs font-bold font-orbitron">Disponible pour des collaborations mondiales</p>
+        <p className="text-gray-500 uppercase tracking-[0.4em] text-xs font-bold font-orbitron">Ouvert aux opportunités junior et aux échanges autour de projets web</p>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-16 items-start">
