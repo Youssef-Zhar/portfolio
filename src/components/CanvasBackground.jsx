@@ -1,47 +1,41 @@
-import React, { useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Points, PointMaterial, Preload } from '@react-three/drei';
-const Stars = (props) => {
-  const ref = useRef();
-  const [sphere] = React.useState(() => {
-    const positions = new Float32Array(5000 * 3);
-    for (let i = 0; i < 5000 * 3; i++) {
-      positions[i] = (Math.random() - 0.5) * 2.4;
-    }
-    return positions;
-  });
+import { Points, PointMaterial } from '@react-three/drei';
 
-  useFrame((state, delta) => {
-    ref.current.rotation.x -= delta / 10;
-    ref.current.rotation.y -= delta / 15;
+const Stars = () => {
+  const pointsRef = useRef();
+  const positions = useMemo(() => {
+    const count = 1400;
+    const values = new Float32Array(count * 3);
+    for (let i = 0; i < values.length; i += 1) {
+      values[i] = (Math.random() - 0.5) * 2.4;
+    }
+    return values;
+  }, []);
+
+  useFrame((_, delta) => {
+    if (!pointsRef.current) return;
+    pointsRef.current.rotation.x -= delta / 18;
+    pointsRef.current.rotation.y -= delta / 24;
   });
 
   return (
     <group rotation={[0, 0, Math.PI / 4]}>
-      <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
-        <PointMaterial
-          transparent
-          color="#00f2ff"
-          size={0.002}
-          sizeAttenuation={true}
-          depthWrite={false}
-        />
+      <Points ref={pointsRef} positions={positions} stride={3} frustumCulled>
+        <PointMaterial transparent color="#00f2ff" size={0.002} sizeAttenuation depthWrite={false} />
       </Points>
     </group>
   );
 };
 
-const CanvasBackground = () => {
-  return (
-    <div className="canvas-container print:hidden">
-      <Canvas camera={{ position: [0, 0, 1] }}>
-        <React.Suspense fallback={null}>
-          <Stars />
-        </React.Suspense>
-        <Preload all />
-      </Canvas>
-    </div>
-  );
-};
+const CanvasBackground = () => (
+  <div className="canvas-container print:hidden fixed inset-0 pointer-events-none -z-10" aria-hidden="true">
+    <Canvas camera={{ position: [0, 0, 1] }} dpr={[1, 1.25]} gl={{ alpha: true, antialias: false, powerPreference: 'low-power' }}>
+      <React.Suspense fallback={null}>
+        <Stars />
+      </React.Suspense>
+    </Canvas>
+  </div>
+);
 
 export default CanvasBackground;
