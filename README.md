@@ -52,6 +52,8 @@ npm run build
 npm run preview
 ```
 
+Pour générer le PDF du CV, démarrez d’abord le serveur avec `npm run dev`, puis exécutez `npm run cv:generate` dans un second terminal. Le fichier est enregistré dans `public/CV_Youssef_Zhar.pdf`.
+
 ## Liens
 
 - **Portfolio :** https://portfolio-beta-one-jyc1duefh6.vercel.app/
