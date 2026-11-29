@@ -24,22 +24,22 @@ const Resume = () => {
             <div className="text-left">
               <h1 className="text-4xl font-black uppercase tracking-tighter mb-1 text-white leading-tight">YOUSSEF ZHAR</h1>
               <div className="inline-block px-3 py-1 bg-gray-800 rounded text-xs font-bold text-gray-300 uppercase tracking-widest font-sans">
-                Développeur Web Full Stack
+                Développeur PHP / Laravel Junior – Full-Stack Web
               </div>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 text-[11px] font-sans text-gray-400 print:grid-cols-2">
               <div className="flex items-center gap-2">
-                <span>Skhirate Lot Maatouka 87</span>
+                <span>Maroc</span>
               </div>
               <div className="flex items-center gap-2">
                 <a href="mailto:youssefzh850@gmail.com" className="hover:text-white transition-colors">youssefzh850@gmail.com</a>
               </div>
               <div className="flex items-center gap-2">
-                <span>06 82 96 63 18</span>
+                
               </div>
               <div className="flex items-center gap-2">
-                <a href="https://github.com/Joseph-Nostra" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">github.com/Joseph-Nostra</a>
+                <a href="https://github.com/Youssef-Zhar" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">github.com/Youssef-Zhar</a>
               </div>
             </div>
           </div>
@@ -102,8 +102,8 @@ const Resume = () => {
               <h2 className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-6">LANGUES</h2>
               <ul className="text-sm space-y-3 font-sans">
                 <li className="flex justify-between items-center"><span className="font-bold">Arabe</span> <span className="text-gray-400 italic">Natif</span></li>
-                <li className="flex justify-between items-center"><span className="font-bold">Français</span> <span className="text-gray-400 italic">Bon</span></li>
-                <li className="flex justify-between items-center"><span className="font-bold">Anglais</span> <span className="text-gray-400 italic">Intermédiaire</span></li>
+                <li className="flex justify-between items-center"><span className="font-bold">Français</span> <span className="text-gray-400 italic">A2 acquis – B1 en cours</span></li>
+                <li className="flex justify-between items-center"><span className="font-bold">Anglais</span> <span className="text-gray-400 italic">Débutant (A2)</span></li>
               </ul>
             </section>
 
@@ -129,7 +129,7 @@ const Resume = () => {
                 <span className="w-6 h-px bg-gray-300"></span> PROFIL
               </h2>
               <p className="text-sm leading-relaxed text-gray-700 italic">
-                Développeur Full Stack passionné par la création d’applications web modernes et performantes. Je maîtrise les technologies comme <span className="font-bold text-gray-900">React</span> et <span className="font-bold text-gray-900">Laravel</span> ainsi que la conception d’API REST. Curieux, motivé et rigoureux, je suis actuellement à la recherche d’un stage afin de mettre en pratique mes compétences techniques et contribuer à des projets concrets.
+                Développeur web junior diplômé en Développement Digital, option Développement Web Full-Stack. Je développe des applications web avec PHP, Laravel, React, JavaScript et des bases de données SQL/NoSQL. Je souhaite rejoindre une équipe où contribuer à des projets concrets et continuer à progresser.
               </p>
             </section>
 
@@ -142,11 +142,11 @@ const Resume = () => {
                 <div>
                   <div className="flex justify-between items-baseline mb-1">
                     <h3 className="text-base font-bold uppercase tracking-tight text-gray-900">ECS Informatique</h3>
-                    <span className="text-[11px] font-sans text-gray-400 italic">Stage (1 mois)</span>
+                    <span className="text-[11px] font-sans text-gray-400 italic">20/04/2026 – 14/05/2026</span>
                   </div>
-                  <p className="text-[13px] text-gray-800 font-bold mb-1">Sujet : Améliorer un site web</p>
+                  <p className="text-[13px] text-gray-800 font-bold mb-1">Stage en développement frontend</p>
                   <p className="text-[12px] text-gray-600 leading-relaxed italic">
-                    Rabat Souissi – 54 Avenue Mehdi Ben Barka
+                    Intégration et amélioration de pages web avec HTML, CSS, Bootstrap, JavaScript et jQuery sur un site existant.
                   </p>
                 </div>
               </div>
@@ -160,14 +160,14 @@ const Resume = () => {
               <div className="space-y-6">
                 <div className="group">
                   <h3 className="text-lg font-bold mb-1 flex items-center gap-3 group-hover:text-gray-600 transition-colors">
-                    Site E-commerce (Laravel + React + MySQL)
+                    LEXIGAME – Plateforme e-commerce
                   </h3>
                   <p className="text-gray-600 mb-2 font-sans text-[11px]">Technologies : Laravel, React, MySQL, API REST</p>
                   <p className="text-gray-700 leading-relaxed text-[13px] mb-3">
                     Plateforme e-commerce avec gestion des produits et panier dynamique.
                   </p>
-                  <a href="https://mon-site-two-nu.vercel.app/" className="text-[10px] font-black text-gray-400 hover:text-gray-900 flex items-center gap-2 transition-colors">
-                    <ExternalLink size={10} /> https://mon-site-two-nu.vercel.app/
+                  <a href="https://lexigame.vercel.app/" className="text-[10px] font-black text-gray-400 hover:text-gray-900 flex items-center gap-2 transition-colors">
+                    <ExternalLink size={10} /> Voir le projet LEXIGAME
                   </a>
                 </div>
 
@@ -180,7 +180,7 @@ const Resume = () => {
                     Portfolio interactif avec animations 3D et design moderne.
                   </p>
                   <a href="https://portfolio-beta-one-jyc1duefh6.vercel.app/" className="text-[10px] font-black text-gray-400 hover:text-gray-900 flex items-center gap-2 transition-colors">
-                    <ExternalLink size={10} /> https://portfolio-beta-one-jyc1duefh6.vercel.app/
+                    <ExternalLink size={10} /> Voir le portfolio
                   </a>
                 </div>
               </div>

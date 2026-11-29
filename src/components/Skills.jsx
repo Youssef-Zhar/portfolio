@@ -89,19 +89,18 @@ const Skills = () => {
     {
       title: "BackEnd",
       icon: Cpu,
-      skills: ["Node.js", "Laravel", "PHP", "REST API", "AUTH (JWT)"]
+      skills: ["PHP", "Laravel", "Node.js", "Express", "REST API"]
     },
     {
       title: "Conception & Bases de Données / Cloud",
       icon: Database,
-      skills: ["UML", "Figma", "MySQL", "MongoDB", "Docker", "Cloud", "Microservices"]
+      skills: ["MySQL", "MongoDB", "UML", "Figma", "Docker"]
     },
     {
       title: "Outils & DevOps",
       icon: Terminal,
       skills: [
-        "Git", "SonarQube", "SonarScanner", "CI/CD", "DevOps", 
-        "Jira", "GitHub", "GitLab", "Postman", "Python", "Word", "Excel"
+        "Git", "GitHub", "GitLab", "Postman", "Bootstrap"
       ]
     }
   ];
@@ -111,7 +110,7 @@ const Skills = () => {
       <div className="mb-20 text-center">
         <h2 className="text-4xl md:text-6xl font-black mb-6 uppercase">Skills <span className="text-accent-blue">Lab</span></h2>
         <p className="text-gray-500 uppercase tracking-[0.3em] text-xs font-bold font-orbitron italic">
-          Maîtrise technique et exploration constante
+          Technologies utilisées dans mes projets et mon parcours
         </p>
       </div>
 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { Github, Trophy, Lightbulb, Target, ArrowUpRight } from 'lucide-react';
+import { ExternalLink, Trophy, Lightbulb, Target, ArrowUpRight } from 'lucide-react';
 
 const ProjectCard = ({ title, category, problem, solution, result, tags, link, index }) => {
   const x = useMotionValue(0);
@@ -141,9 +141,9 @@ const Projects = () => {
     {
       title: "Application MERN",
       category: "Projet Personnel",
-      problem: "Cr├®er une solution full-stack moderne pour la gestion et le traitement réactif des données avec authentification sécurisée.",
+      problem: "Créer une solution full-stack moderne pour la gestion et le traitement réactif des données avec authentification sécurisée.",
       solution: "Mise en place d'un stack MERN (MongoDB, Express, React, Node.js) avec architecture modulaire et API REST réactives.",
-      result: "Déploiement r├®ussi sur Vercel avec des temps de r├®ponse rapides et une interface fluide et responsive.",
+      result: "Déploiement réussi sur Vercel avec des temps de réponse rapides et une interface fluide et responsive.",
       tags: ["React", "Node.js", "MongoDB", "Express"],
       link: "https://react-sooty-eta.vercel.app/"
     },
@@ -176,12 +176,12 @@ const Projects = () => {
         <h3 className="text-3xl font-black mb-6 uppercase tracking-widest">3 Projets Majeurs en Ligne</h3>
         <p className="text-gray-400 mb-10 max-w-2xl mx-auto">Explorez mes créations en ligne et découvrez mes travaux open-source sur GitHub.</p>
         <a 
-          href="https://github.com/Joseph-Nostra" 
+          href="https://github.com/Youssef-Zhar" 
           target="_blank" 
           rel="noreferrer"
           className="inline-flex items-center gap-3 px-12 py-5 border border-white/10 rounded-full font-black text-xs tracking-widest hover:border-accent-blue transition-all"
         >
-          MON PROFIL GITHUB <Github size={20} />
+          MON PROFIL GITHUB <ExternalLink size={20} />
         </a>
       </div>
     </section>

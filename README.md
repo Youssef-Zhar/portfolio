@@ -36,7 +36,7 @@ npm install
 npm run dev
 ```
 
-Vite affiche l'adresse locale dans le terminal.
+Vite affiche l'adresse locale dans le terminal.\n\nPour activer le formulaire de contact, créez un fichier `.env.local` à partir de `.env.example` et renseignez `VITE_WEB3FORMS_ACCESS_KEY` avec votre clé Web3Forms. Ajoutez la même variable dans les paramètres Environment Variables de Vercel pour la production.
 
 ## Vérifications
 
@@ -48,7 +48,7 @@ npm run preview
 
 ## Liens
 
-- **Portfolio :** https://portfolio-beta-one-jyc1duef6.vercel.app/
+- **Portfolio :** https://portfolio-beta-one-jyc1duefh6.vercel.app/
 - **GitHub :** https://github.com/Youssef-Zhar
 - **LinkedIn :** https://linkedin.com/in/youssef-zhar-a758853aa/
 
