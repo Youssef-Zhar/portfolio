@@ -36,9 +36,6 @@ const Resume = () => {
                 <a href="mailto:youssefzh850@gmail.com" className="hover:text-white transition-colors">youssefzh850@gmail.com</a>
               </div>
               <div className="flex items-center gap-2">
-                
-              </div>
-              <div className="flex items-center gap-2">
                 <a href="https://github.com/Youssef-Zhar" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">github.com/Youssef-Zhar</a>
               </div>
             </div>
@@ -53,9 +50,9 @@ const Resume = () => {
           </div>
         </header>
 
-        <div className="p-8 flex flex-row gap-6 items-start">
+        <div className="p-5 sm:p-8 flex flex-col md:flex-row gap-6 items-start">
           {/* Left Column (Sidebar) */}
-          <div className="w-[30%] space-y-6 shrink-0">
+          <div className="w-full md:w-[30%] space-y-6 shrink-0">
 
             {/* Compétences */}
             <section>
@@ -91,7 +88,7 @@ const Resume = () => {
                     <li>Docker</li>
                     <li>Jira (Agile Scrum) / UML</li>
                     <li>SonarQube / SonarScanner</li>
-                    <li>Canvas / Figma</li>
+                    <li>Figma</li>
                   </ul>
                 </div>
               </div>
@@ -121,7 +118,7 @@ const Resume = () => {
           </div>
 
           {/* Right Column (Main Content) */}
-          <div className="w-[70%] space-y-6 border-l border-gray-100 pl-6 shrink-0 overflow-visible">
+          <div className="w-full md:w-[70%] space-y-6 border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 md:pl-6 shrink-0 overflow-visible">
 
             {/* Profil */}
             <section>
@@ -155,7 +152,7 @@ const Resume = () => {
             {/* Projets */}
             <section>
               <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500 mb-4 flex items-center gap-3">
-                <span className="w-6 h-px bg-gray-300"></span> PROJETS ACADÉMIQUES
+                <span className="w-6 h-px bg-gray-300"></span> PROJETS SÉLECTIONNÉS
               </h2>
               <div className="space-y-6">
                 <div className="group">
@@ -173,14 +170,14 @@ const Resume = () => {
 
                 <div className="group">
                   <h3 className="text-lg font-bold mb-1 flex items-center gap-3 group-hover:text-gray-600 transition-colors">
-                    Portfolio Immersif
+                    TenderAI – Analyse des appels d’offres
                   </h3>
-                  <p className="text-gray-600 mb-2 font-sans text-[11px]">Technologies : React, Three.js, Framer Motion, Tailwind</p>
+                  <p className="text-gray-600 mb-2 font-sans text-[11px]">Technologies : Python, FastAPI, React, MariaDB, OpenRouter</p>
                   <p className="text-gray-700 leading-relaxed text-[13px] mb-3">
-                    Portfolio interactif avec animations 3D et design moderne.
+                    Prototype full-stack qui aide à analyser des dossiers d’appels d’offres PDF et à extraire des informations structurées accompagnées de références à vérifier.
                   </p>
-                  <a href="https://portfolio-beta-one-jyc1duefh6.vercel.app/" className="text-[10px] font-black text-gray-400 hover:text-gray-900 flex items-center gap-2 transition-colors">
-                    <ExternalLink size={10} /> Voir le portfolio
+                  <a href="https://github.com/Youssef-Zhar/TenderAi" target="_blank" rel="noreferrer" className="text-[10px] font-black text-gray-400 hover:text-gray-900 flex items-center gap-2 transition-colors">
+                    <ExternalLink size={10} /> Voir le code sur GitHub
                   </a>
                 </div>
               </div>
@@ -220,7 +217,7 @@ const Resume = () => {
 
         {/* Footer */}
         <footer className="mt-10 pb-10 text-center text-gray-400 text-[9px] uppercase tracking-[0.5em] font-sans">
-          YOUSSEF ZHAR • DÉVELOPPEUR FULL STACK • 2025
+          YOUSSEF ZHAR • DÉVELOPPEUR WEB FULL STACK JUNIOR • 2026
         </footer>
       </div>
 

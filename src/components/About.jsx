@@ -107,7 +107,7 @@ const About = () => {
               transition={{ duration: 0.8, delay: 0.6 }}
               viewport={{ once: true }}
             >
-              Mon approche repose sur un équilibre parfait entre performance brute et esthétique premium. Chaque projet est pour moi une opportunité de repousser les limites de ce qui est possible sur le web moderne.
+              Mon objectif est de créer des interfaces claires et des fonctionnalités utiles, avec une attention particulière à l’expérience utilisateur, à la lisibilité du code et à la fiabilité.
             </motion.p>
           </div>
           

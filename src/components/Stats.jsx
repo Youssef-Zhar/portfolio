@@ -2,10 +2,11 @@ import { motion } from 'framer-motion';
 
 const Stats = () => {
   const stats = [
-    { value: '3+', label: 'Projets présentés', color: 'from-accent-blue to-transparent' },
+    { value: '4', label: 'Projets présentés', color: 'from-accent-blue to-transparent' },
+
     { value: '2026', label: 'Diplôme DTS', color: 'from-accent-purple to-transparent' },
-    { value: '4', label: 'Technologies principales', color: 'from-emerald-500 to-transparent' },
-    { value: '1', label: 'Stage professionnel', color: 'from-amber-500 to-transparent' },
+    { value: '1', label: 'Stage professionnel', color: 'from-emerald-500 to-transparent' },
+
   ];
 
   return (

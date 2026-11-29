@@ -19,7 +19,7 @@ const Hero = () => {
       >
         <div className="px-5 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md flex items-center gap-3">
           <div className="w-2 h-2 rounded-full bg-[#a3ff12] animate-pulse shadow-[0_0_15px_#a3ff12]"></div>
-          <span className="text-[10px] font-orbitron font-black tracking-[0.4em] text-white/90 uppercase italic">Disponible pour nouveaux projets</span>
+          <span className="text-[10px] font-orbitron font-black tracking-[0.4em] text-white/90 uppercase italic">Ouvert aux opportunités junior et projets web</span>
         </div>
       </motion.div>
 
@@ -53,7 +53,7 @@ const Hero = () => {
             className="text-left max-w-sm"
           >
             <p className="text-gray-400 text-sm md:text-md leading-relaxed font-light uppercase tracking-widest">
-              Je fusionne l'artisanat numérique et les technologies de pointe pour créer des sites web qui ne sont pas seulement beaux, mais qui redéfinissent l'interaction.
+              Je conçois et développe des applications web en combinant interfaces frontend, logique backend et bases de données.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mt-8">
               <motion.a

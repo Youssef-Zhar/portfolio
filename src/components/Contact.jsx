@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, MapPin, Mail } from 'lucide-react';
 
-const InputField = ({ label, name, type = "text", value, onChange, required = true }) => {
+const InputField = ({ label, name, type = "text", value, onChange, required = true, maxLength = 120, minLength }) => {
   const [focused, setFocused] = useState(false);
 
   return (
@@ -24,6 +24,8 @@ const InputField = ({ label, name, type = "text", value, onChange, required = tr
         value={value}
         onChange={onChange}
         required={required}
+        maxLength={maxLength}
+        minLength={minLength}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         className="w-full bg-transparent border-b-2 border-white/5 py-4 outline-none transition-all duration-500 focus:border-accent-blue font-light text-lg"
@@ -42,7 +44,8 @@ const Contact = () => {
     name: "",
     email: "",
     subject: "",
-    message: ""
+    message: "",
+    website: ""
   });
   const [status, setStatus] = useState("idle"); // idle, submitting, success, error
 
@@ -58,6 +61,12 @@ const Contact = () => {
     }
     setStatus("submitting");
 
+    // Honeypot: ignore simple automated submissions without contacting Web3Forms.
+    if (formData.website.trim()) {
+      setStatus("success");
+      return;
+    }
+
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -67,17 +76,19 @@ const Contact = () => {
         },
         body: JSON.stringify({
           access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
-          ...formData,
-          from_name: formData.name, // Helpful for Web3Forms
-          subject: `Nouveau message de ${formData.name}: ${formData.subject}`
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+          from_name: formData.name.trim(),
+          subject: `Nouveau message de ${formData.name.trim()}: ${formData.subject.trim()}`
         }),
       });
 
       const result = await response.json();
 
-      if (result.success) {
+      if (response.ok && result.success) {
         setStatus("success");
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setFormData({ name: "", email: "", subject: "", message: "", website: "" });
       } else {
         console.error("Web3Forms Error:", result);
         setStatus("error");
@@ -94,7 +105,7 @@ const Contact = () => {
 
       <div className="mb-20 text-center">
         <h2 className="text-4xl md:text-7xl font-black mb-6 uppercase tracking-tighter">Parlons de <span className="text-accent-blue">Projet</span></h2>
-        <p className="text-gray-500 uppercase tracking-[0.4em] text-xs font-bold font-orbitron">Disponible pour des collaborations mondiales</p>
+        <p className="text-gray-500 uppercase tracking-[0.4em] text-xs font-bold font-orbitron">Ouvert aux opportunités junior et aux échanges autour de projets web</p>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-16 items-start">
@@ -106,8 +117,7 @@ const Contact = () => {
         >
           <h3 className="text-3xl font-black mb-8 uppercase tracking-widest">Travaillons <span className="text-accent-blue font-light italic">Ensemble</span></h3>
           <p className="text-gray-400 mb-12 text-lg font-light leading-relaxed">
-            Vous avez une idée visionnaire ? Un projet complexe ? Ou simplement besoin d'une expertise technique de haut niveau ?
-            Je suis là pour transformer vos concepts en expériences numériques exceptionnelles.
+            Vous avez un projet web ou une idée à concrétiser ? Je serais heureux d’échanger avec vous sur vos besoins et de voir comment mes compétences en développement frontend et backend peuvent contribuer à votre projet.
           </p>
 
           <div className="space-y-6">
@@ -153,8 +163,8 @@ const Contact = () => {
               <div className="w-20 h-20 bg-accent-blue/20 rounded-full flex items-center justify-center mx-auto mb-8 text-accent-blue">
                 <Send size={40} />
               </div>
-              <h3 className="text-2xl font-black uppercase tracking-widest mb-4">Message Envoyé !</h3>
-              <p className="text-gray-400 mb-8">Merci pour votre message. Je vous répondrai dans les plus brefs délais.</p>
+              <h3 className="text-2xl font-black uppercase tracking-widest mb-4">Demande prise en charge</h3>
+              <p className="text-gray-400 mb-8">Le service de formulaire a accepté votre demande. Je vous répondrai dès que possible.</p>
               <button
                 onClick={() => setStatus("idle")}
                 className="text-accent-blue font-orbitron text-xs tracking-widest uppercase hover:underline"
@@ -164,10 +174,16 @@ const Contact = () => {
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-12">
+              <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                <label htmlFor="website">Leave this field empty</label>
+                <input id="website" name="website" type="text" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
+              </div>
               <div className="grid md:grid-cols-2 gap-12">
                 <InputField
                   label="Votre Nom"
                   name="name"
+                  minLength={2}
+                  maxLength={80}
                   value={formData.name}
                   onChange={handleChange}
                 />
@@ -175,6 +191,7 @@ const Contact = () => {
                   label="Votre Email"
                   name="email"
                   type="email"
+                  maxLength={254}
                   value={formData.email}
                   onChange={handleChange}
                 />
@@ -182,15 +199,20 @@ const Contact = () => {
               <InputField
                 label="Sujet"
                 name="subject"
+                minLength={3}
+                maxLength={120}
                 value={formData.subject}
                 onChange={handleChange}
               />
               <div className="relative group">
-                <label className="block text-gray-400 font-orbitron text-xs tracking-widest uppercase mb-4">
+                <label htmlFor="message" className="block text-gray-400 font-orbitron text-xs tracking-widest uppercase mb-4">
                   Votre Message
                 </label>
                 <textarea
+                  id="message"
                   name="message"
+                  minLength={10}
+                  maxLength={3000}
                   value={formData.message}
                   onChange={handleChange}
                   required

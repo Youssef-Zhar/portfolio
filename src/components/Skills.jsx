@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Code, Palette, FileJson, Atom, Cpu, Database, Zap, Layout, Terminal, Layers, Globe, Box, Binary } from 'lucide-react';
+import { Code, Palette, FileJson, Atom, Cpu, Database, Layout, Terminal, Globe, Box, Binary } from 'lucide-react';
 
 const SkillIcon = ({ name }) => {
   const icons = {
@@ -14,28 +14,17 @@ const SkillIcon = ({ name }) => {
     "Laravel": <Code size={16} />,
     "PHP": <FileJson size={16} />,
     "REST API": <Globe size={16} />,
-    "AUTH (JWT)": <Cpu size={16} />,
-    // Conception & DB / Cloud
     "UML": <FileJson size={16} />,
     "Figma": <Palette size={16} />,
     "MySQL": <Database size={16} />,
     "MongoDB": <Database size={16} />,
     "Docker": <Box size={16} />,
-    "Cloud": <Globe size={16} />,
-    "Microservices": <Layers size={16} />,
-    // Outils & DevOps
     "Git": <Code size={16} />,
-    "SonarQube": <Zap size={16} />,
-    "SonarScanner": <Zap size={16} />,
-    "CI/CD": <Layers size={16} />,
-    "DevOps": <Cpu size={16} />,
-    "Jira": <Terminal size={16} />,
     "GitHub": <Code size={16} />,
     "GitLab": <Code size={16} />,
     "Postman": <Globe size={16} />,
-    "Python": <Terminal size={16} />,
-    "Word": <FileJson size={16} />,
-    "Excel": <FileJson size={16} />
+    "Express": <Terminal size={16} />,
+    "Bootstrap": <Palette size={16} />
   };
   return icons[name] || <Code size={16} />;
 };
@@ -92,12 +81,12 @@ const Skills = () => {
       skills: ["PHP", "Laravel", "Node.js", "Express", "REST API"]
     },
     {
-      title: "Conception & Bases de Données / Cloud",
+      title: "Bases de données & conception",
       icon: Database,
       skills: ["MySQL", "MongoDB", "UML", "Figma", "Docker"]
     },
     {
-      title: "Outils & DevOps",
+      title: "Outils & collaboration",
       icon: Terminal,
       skills: [
         "Git", "GitHub", "GitLab", "Postman", "Bootstrap"
@@ -126,7 +115,6 @@ const Skills = () => {
            <span className="text-sm font-orbitron tracking-widest font-bold">NODE.JS</span>
            <span className="text-sm font-orbitron tracking-widest font-bold">LARAVEL</span>
            <span className="text-sm font-orbitron tracking-widest font-bold">DOCKER</span>
-           <span className="text-sm font-orbitron tracking-widest font-bold">CI/CD</span>
            <span className="text-sm font-orbitron tracking-widest font-bold">UML</span>
         </div>
       </div>

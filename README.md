@@ -23,7 +23,7 @@ Ce portfolio est une application frontend conçue pour présenter mon profil et 
 
 ## Fonctionnalités et sections
 
-Le site organise la présentation autour des sections suivantes : accueil, à propos, approche, statistiques, compétences, projets, contact et informations complémentaires. L'interface utilise des animations et des éléments 3D.
+Le site présente le parcours, les compétences, les projets, le formulaire de contact et les pages de confidentialité et mentions légales. Il utilise des animations et une scène 3D chargée à proximité de sa section.
 
 ## Lancer le projet en local
 
@@ -36,7 +36,9 @@ npm install
 npm run dev
 ```
 
-Vite affiche l'adresse locale dans le terminal.\n\nPour activer le formulaire de contact, créez un fichier `.env.local` à partir de `.env.example` et renseignez `VITE_WEB3FORMS_ACCESS_KEY` avec votre clé Web3Forms. Ajoutez la même variable dans les paramètres Environment Variables de Vercel pour la production.
+Vite affiche l'adresse locale dans le terminal.
+
+Pour activer le formulaire de contact, créez un fichier `.env.local` à partir de `.env.example` et renseignez `VITE_WEB3FORMS_ACCESS_KEY` avec votre clé d’accès publique Web3Forms. Ajoutez la même variable dans les paramètres Environment Variables de Vercel pour la production. Les variables préfixées par `VITE_` sont intégrées au code côté navigateur : n’y placez jamais de secret privé.
 
 ## Vérifications
 

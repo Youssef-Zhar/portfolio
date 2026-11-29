@@ -150,11 +150,20 @@ const Projects = () => {
     {
       title: "ECS Informatique",
       category: "Projet de Stage",
-      problem: "Refondre et moderniser la vitrine web frontend et la section références de l'entreprise ECS Informatique durant mon stage.",
-      solution: "Développement d'une interface frontend moderne et responsive optimisée en HTML5, CSS3 et JavaScript interactif.",
-      result: "Mise en valeur efficace des services et références clients de l'entreprise avec une expérience utilisateur fluide.",
+      problem: "Intégrer et améliorer des pages frontend du site existant d’ECS Informatique durant mon stage.",
+      solution: "Intégration de pages web avec HTML, CSS, Bootstrap, JavaScript et jQuery sur le site existant.",
+      result: "Amélioration de la présentation de certaines pages et de leur adaptation aux différents écrans.",
       tags: ["HTML", "CSS", "JavaScript", "Frontend"],
       link: "https://ecs-informatique-git-main-youusef-zhrs-projects.vercel.app/"
+    },
+    {
+      title: "TenderAI",
+      category: "Projet personnel – Prototype",
+      problem: "Les dossiers d’appels d’offres PDF peuvent contenir des informations importantes réparties sur de nombreuses pages.",
+      solution: "Développement d’une API FastAPI et d’un tableau de bord React pour analyser les PDF, extraire des données structurées et associer des éléments de preuve aux informations extraites.",
+      result: "Prototype full-stack en développement. Les résultats générés par l’IA doivent être vérifiés à partir du dossier PDF original.",
+      tags: ["Python", "FastAPI", "React", "MariaDB", "OpenRouter"],
+      link: "https://github.com/Youssef-Zhar/TenderAi"
     }
   ];
 
@@ -162,7 +171,7 @@ const Projects = () => {
     <section id="projects" className="py-32">
       <div className="mb-24">
         <h2 className="text-4xl md:text-7xl font-black mb-6 uppercase tracking-tighter">Études de <span className="text-accent-blue">Cas</span></h2>
-        <p className="text-gray-500 uppercase tracking-[0.4em] text-xs font-bold font-orbitron">Sélection de mes 3 projets clés</p>
+        <p className="text-gray-500 uppercase tracking-[0.4em] text-xs font-bold font-orbitron">Sélection de mes 4 projets clés</p>
       </div>
 
       <div className="space-y-24">
@@ -173,7 +182,7 @@ const Projects = () => {
       
       <div className="mt-32 p-12 glass-card rounded-[3rem] border border-white/5 text-center relative overflow-hidden">
         <div className="absolute inset-0 bg-accent-blue/5 blur-[100px] -z-10"></div>
-        <h3 className="text-3xl font-black mb-6 uppercase tracking-widest">3 Projets Majeurs en Ligne</h3>
+        <h3 className="text-3xl font-black mb-6 uppercase tracking-widest">4 Projets Présentés</h3>
         <p className="text-gray-400 mb-10 max-w-2xl mx-auto">Explorez mes créations en ligne et découvrez mes travaux open-source sur GitHub.</p>
         <a 
           href="https://github.com/Youssef-Zhar" 
