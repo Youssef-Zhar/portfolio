@@ -129,7 +129,7 @@ const Resume = () => {
                 <span className="w-6 h-px bg-gray-300"></span> PROFIL
               </h2>
               <p className="text-sm leading-relaxed text-gray-700 italic">
-                Développeur Full Stack passionné par la création d’applications web modernes et performantes. Je maîtrise les technologies comme <span className="font-bold text-gray-900">React</span> et <span className="font-bold text-gray-900">Laravel</span> ainsi que la conception d’API REST. Curieux, motivé et rigoureux, je suis actuellement à la recherche d’un stage afin de mettre en pratique mes compétences techniques et contribuer à des projets concrets.
+                Développeur web junior diplômé en Développement Digital, option Développement Web Full-Stack. Je développe des applications web avec PHP, Laravel, React, JavaScript et des bases de données SQL/NoSQL. Je souhaite rejoindre une équipe où contribuer à des projets concrets et continuer à progresser.
               </p>
             </section>
 
@@ -167,7 +167,7 @@ const Resume = () => {
                     Plateforme e-commerce avec gestion des produits et panier dynamique.
                   </p>
                   <a href="https://lexigame.vercel.app/" className="text-[10px] font-black text-gray-400 hover:text-gray-900 flex items-center gap-2 transition-colors">
-                    <ExternalLink size={10} /> https://mon-site-two-nu.vercel.app/
+                    <ExternalLink size={10} /> Voir le projet LEXIGAME
                   </a>
                 </div>
 
@@ -180,7 +180,7 @@ const Resume = () => {
                     Portfolio interactif avec animations 3D et design moderne.
                   </p>
                   <a href="https://portfolio-beta-one-jyc1duefh6.vercel.app/" className="text-[10px] font-black text-gray-400 hover:text-gray-900 flex items-center gap-2 transition-colors">
-                    <ExternalLink size={10} /> https://portfolio-beta-one-jyc1duefh6.vercel.app/
+                    <ExternalLink size={10} /> Voir le portfolio
                   </a>
                 </div>
               </div>
