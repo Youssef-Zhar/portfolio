@@ -9,6 +9,7 @@ const browser = await puppeteer.launch({
 try {
   const page = await browser.newPage();
   const pageErrors = [];
+  page.setDefaultTimeout(15000);
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
   for (const viewport of [
@@ -36,15 +37,15 @@ try {
   }
 
   await page.setRequestInterception(true);
-  page.on('request', (request) => {
+  page.on('request', async (request) => {
     if (request.url().endsWith('/api/contact')) {
-      request.respond({
+      await request.respond({
         status: 200,
         contentType: 'application/json',
         body: JSON.stringify({ success: true }),
       });
     } else {
-      request.continue();
+      await request.continue();
     }
   });
 
@@ -71,6 +72,8 @@ try {
     path: 'public/CV_Youssef_Zhar.pdf',
     format: 'A4',
     printBackground: true,
+    waitForFonts: false,
+    timeout: 15000,
     margin: { top: '0px', right: '0px', bottom: '0px', left: '0px' },
   });
   assert.ok(pdf.length > 5000, 'CV should render to a non-empty A4 PDF');
