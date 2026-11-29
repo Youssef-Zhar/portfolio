@@ -164,7 +164,7 @@ const Resume = () => {
                     Plateforme e-commerce avec gestion des produits et panier dynamique.
                   </p>
                   <a href="https://lexigame.vercel.app/" className="text-[10px] font-black text-gray-400 hover:text-gray-900 flex items-center gap-2 transition-colors">
-                    <ExternalLink size={10} /> https://mon-site-two-nu.vercel.app/
+                    <ExternalLink size={10} /> https://lexigame.vercel.app/
                   </a>
                 </div>
 
@@ -177,7 +177,7 @@ const Resume = () => {
                     Portfolio interactif avec animations 3D et design moderne.
                   </p>
                   <a href="https://portfolio-beta-one-jyc1duefh1.vercel.app/" className="text-[10px] font-black text-gray-400 hover:text-gray-900 flex items-center gap-2 transition-colors">
-                    <ExternalLink size={10} /> https://portfolio-beta-one-jyc1duefh6.vercel.app/
+                    <ExternalLink size={10} /> https://portfolio-beta-one-jyc1duefh1.vercel.app/
                   </a>
                 </div>
               </div>
