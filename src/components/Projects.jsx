@@ -1,10 +1,10 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { ExternalLink, Trophy, Lightbulb, Target, ArrowUpRight } from 'lucide-react';
 
 const ProjectCard = ({ title, category, problem, solution, result, tags, link, index }) => {
   return (
-    <motion.div
+    <Motion.div
       initial={{ opacity: 0, y: 100 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, delay: index * 0.2, ease: [0.22, 1, 0.36, 1] }}
@@ -95,7 +95,7 @@ const ProjectCard = ({ title, category, problem, solution, result, tags, link, i
           </div>
         </div>
       </div>
-    </motion.div>
+    </Motion.div>
   );
 };
 
