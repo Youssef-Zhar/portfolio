@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Code2, ExternalLink, Mail, ChevronUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -14,7 +14,7 @@ const Footer = () => {
       
       <div className="container mx-auto px-8">
         <div className="flex flex-col md:flex-row justify-between items-center gap-12 mb-20">
-          <motion.div 
+          <Motion.div 
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
@@ -27,7 +27,7 @@ const Footer = () => {
             <p className="text-gray-500 text-sm max-w-sm text-center md:text-left leading-relaxed uppercase tracking-widest font-bold">
               Bâtir le futur du web avec créativité et précision.
             </p>
-          </motion.div>
+          </Motion.div>
 
           <div className="flex gap-6">
             {[
@@ -35,7 +35,7 @@ const Footer = () => {
               { icon: ExternalLink, href: "https://www.linkedin.com/in/youssef-zhar-a758853aa/" },
               { icon: Mail, href: "mailto:youssefzh850@gmail.com" }
             ].map((social, i) => (
-              <motion.a
+              <Motion.a
                 key={i}
                 href={social.href}
                 target="_blank"
@@ -48,11 +48,11 @@ const Footer = () => {
                 className="w-16 h-16 rounded-2xl glass-card flex items-center justify-center border border-white/5 transition-colors ease-out"
               >
                 <social.icon size={26} />
-              </motion.a>
+              </Motion.a>
             ))}
           </div>
 
-          <motion.button 
+          <Motion.button 
             initial={{ opacity: 0, scale: 0.8 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8 }}
@@ -64,10 +64,10 @@ const Footer = () => {
                <ChevronUp size={32} />
             </div>
             <span className="text-[10px] uppercase font-black font-orbitron tracking-[0.5em] opacity-50 group-hover:opacity-100">Top</span>
-          </motion.button>
+          </Motion.button>
         </div>
 
-        <motion.div 
+        <Motion.div 
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.5 }}
@@ -81,7 +81,7 @@ const Footer = () => {
               <Link to="/privacy" className="text-gray-600 text-[10px] uppercase tracking-[0.3em] font-black hover:text-white transition-all hover:tracking-[0.4em]">Confidentialité</Link>
               <Link to="/legal" className="text-gray-600 text-[10px] uppercase tracking-[0.3em] font-black hover:text-white transition-all hover:tracking-[0.4em]">Mentions Légales</Link>
            </div>
-        </motion.div>
+        </Motion.div>
       </div>
     </footer>
   );
