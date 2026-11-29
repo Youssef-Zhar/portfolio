@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, ChevronUp } from 'lucide-react';
+import { Code2, ExternalLink, Mail, ChevronUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Footer = () => {
@@ -31,8 +31,8 @@ const Footer = () => {
 
           <div className="flex gap-6">
             {[
-              { icon: Github, href: "https://github.com/Youssef-Zhar" },
-              { icon: Linkedin, href: "https://www.linkedin.com/in/youssef-zhar-a758853aa/" },
+              { icon: Code2, href: "https://github.com/Youssef-Zhar" },
+              { icon: ExternalLink, href: "https://www.linkedin.com/in/youssef-zhar-a758853aa/" },
               { icon: Mail, href: "mailto:youssefzh850@gmail.com" }
             ].map((social, i) => (
               <motion.a
