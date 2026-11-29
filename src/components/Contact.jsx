@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, MapPin, Mail, MessageSquare, Phone } from 'lucide-react';
+import { Send, MapPin, Mail } from 'lucide-react';
 
-const InputField = ({ label, name, type = "text", value, onChange, required = true }) => {
+const InputField = ({ label, name, type = "text", value, onChange, required = true, maxLength = 120, minLength }) => {
   const [focused, setFocused] = useState(false);
 
   return (
@@ -24,6 +24,8 @@ const InputField = ({ label, name, type = "text", value, onChange, required = tr
         value={value}
         onChange={onChange}
         required={required}
+        maxLength={maxLength}
+        minLength={minLength}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         className="w-full bg-transparent border-b-2 border-white/5 py-4 outline-none transition-all duration-500 focus:border-accent-blue font-light text-lg"
@@ -42,7 +44,8 @@ const Contact = () => {
     name: "",
     email: "",
     subject: "",
-    message: ""
+    message: "",
+    website: ""
   });
   const [status, setStatus] = useState("idle"); // idle, submitting, success, error
 
@@ -54,6 +57,12 @@ const Contact = () => {
     e.preventDefault();
     setStatus("submitting");
 
+    // Honeypot field: silently reject simple automated submissions.
+    if (formData.website.trim()) {
+      setStatus("success");
+      return;
+    }
+
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -63,17 +72,19 @@ const Contact = () => {
         },
         body: JSON.stringify({
           access_key: "f876804c-d8de-4cde-9965-003e943c4719",
-          ...formData,
-          from_name: formData.name, // Helpful for Web3Forms
-          subject: `Nouveau message de ${formData.name}: ${formData.subject}`
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+          from_name: formData.name.trim(),
+          subject: `Nouveau message de ${formData.name.trim()}: ${formData.subject.trim()}`
         }),
       });
 
       const result = await response.json();
 
-      if (result.success) {
+      if (response.ok && result.success) {
         setStatus("success");
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setFormData({ name: "", email: "", subject: "", message: "", website: "" });
       } else {
         console.error("Web3Forms Error:", result);
         setStatus("error");
@@ -102,8 +113,8 @@ const Contact = () => {
         >
           <h3 className="text-3xl font-black mb-8 uppercase tracking-widest">Travaillons <span className="text-accent-blue font-light italic">Ensemble</span></h3>
           <p className="text-gray-400 mb-12 text-lg font-light leading-relaxed">
-            Vous avez une idée visionnaire ? Un projet complexe ? Ou simplement besoin d'une expertise technique de haut niveau ?
-            Je suis là pour transformer vos concepts en expériences numériques exceptionnelles.
+            Vous avez une idée visionnaire ? Un projet complexe ? Ou souhaitez-vous échanger sur un projet web ?
+            Je peux vous accompagner dans la réalisation de vos projets web avec les compétences que je développe en frontend et backend.
           </p>
 
           <div className="space-y-6">
@@ -114,16 +125,6 @@ const Contact = () => {
               <div>
                 <p className="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold">Email Direct</p>
                 <p className="text-lg font-bold text-white">youssefzh850@gmail.com</p>
-              </div>
-            </a>
-
-            <a href="https://wa.me/yournumber" className="flex items-center gap-6 p-6 glass-card rounded-3xl border border-white/5 hover:border-emerald-500/30 transition-all group">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-black transition-all">
-                <MessageSquare size={24} />
-              </div>
-              <div>
-                <p className="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold">WhatsApp Business</p>
-                <p className="text-lg font-bold text-white">Démarrer une discussion</p>
               </div>
             </a>
 
@@ -157,8 +158,8 @@ const Contact = () => {
               <div className="w-20 h-20 bg-accent-blue/20 rounded-full flex items-center justify-center mx-auto mb-8 text-accent-blue">
                 <Send size={40} />
               </div>
-              <h3 className="text-2xl font-black uppercase tracking-widest mb-4">Message Envoyé !</h3>
-              <p className="text-gray-400 mb-8">Merci pour votre message. Je vous répondrai dans les plus brefs délais.</p>
+              <h3 className="text-2xl font-black uppercase tracking-widest mb-4">Demande prise en charge</h3>
+              <p className="text-gray-400 mb-8">Votre demande a bien été prise en charge par le service de formulaire. Je vous répondrai dans les plus brefs délais.</p>
               <button
                 onClick={() => setStatus("idle")}
                 className="text-accent-blue font-orbitron text-xs tracking-widest uppercase hover:underline"
@@ -168,16 +169,23 @@ const Contact = () => {
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-12">
+              <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                <label htmlFor="website">Leave this field empty</label>
+                <input id="website" name="website" type="text" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
+              </div>
               <div className="grid md:grid-cols-2 gap-12">
                 <InputField
                   label="Votre Nom"
                   name="name"
+                  maxLength={80}
+                  minLength={2}
                   value={formData.name}
                   onChange={handleChange}
                 />
                 <InputField
                   label="Votre Email"
                   name="email"
+                  maxLength={254}
                   type="email"
                   value={formData.email}
                   onChange={handleChange}
@@ -186,6 +194,8 @@ const Contact = () => {
               <InputField
                 label="Sujet"
                 name="subject"
+                maxLength={120}
+                minLength={3}
                 value={formData.subject}
                 onChange={handleChange}
               />
@@ -195,6 +205,8 @@ const Contact = () => {
                 </label>
                 <textarea
                   name="message"
+                  maxLength={3000}
+                  minLength={10}
                   value={formData.message}
                   onChange={handleChange}
                   required

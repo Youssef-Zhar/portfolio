@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Code, Layout, Cpu, Briefcase, Mail, Github, Linkedin, MessageSquare, Compass, Eye, Zap, FileJson } from 'lucide-react';
+import { ChevronDown, Code, Layout, Cpu, Briefcase, Mail, Github, Linkedin, Compass, Eye, Zap, FileJson } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const NavItem = ({ title, items }) => {
@@ -101,7 +101,7 @@ const Navbar = () => {
       items: [
         { label: "Projets", href: "#projects", icon: <Briefcase size={16} />, desc: "Une sélection de mes réalisations." },
         { label: "Études de Cas", href: "#projects", icon: <FileJson size={16} />, desc: "Analyse détaillée de mes travaux." },
-        { label: "GitHub", href: "https://github.com/Joseph-Nostra", icon: <Github size={16} />, desc: "Mes contributions open source." }
+        { label: "GitHub", href: "https://github.com/Youssef-Zhar", icon: <Github size={16} />, desc: "Mes contributions open source." }
       ]
     },
     {
@@ -109,7 +109,6 @@ const Navbar = () => {
       items: [
         { label: "Contact", href: "#contact", icon: <Mail size={16} />, desc: "Envoyez-moi un message direct." },
         { label: "LinkedIn", href: "https://www.linkedin.com/in/youssef-zhar-a758853aa/", icon: <Linkedin size={16} />, desc: "Rejoignez mon réseau professionnel." },
-        { label: "WhatsApp", href: "https://wa.me/yournumber", icon: <MessageSquare size={16} />, desc: "Discutons de votre projet." }
       ]
     }
   ];
