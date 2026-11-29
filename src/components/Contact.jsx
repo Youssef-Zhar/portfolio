@@ -55,11 +55,7 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!import.meta.env.VITE_WEB3FORMS_ACCESS_KEY) {
-      setStatus("error");
-      return;
-    }
-    setStatus("submitting");
+        setStatus("submitting");
 
     // Honeypot: ignore simple automated submissions without contacting Web3Forms.
     if (formData.website.trim()) {
@@ -68,19 +64,18 @@ const Contact = () => {
     }
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY,
           name: formData.name.trim(),
           email: formData.email.trim(),
+          subject: formData.subject.trim(),
           message: formData.message.trim(),
-          from_name: formData.name.trim(),
-          subject: `Nouveau message de ${formData.name.trim()}: ${formData.subject.trim()}`
+          website: formData.website.trim(),
         }),
       });
 
