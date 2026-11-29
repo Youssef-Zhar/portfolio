@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, MapPin, Mail } from 'lucide-react';
 
-const InputField = ({ label, name, type = "text", value, onChange, required = true }) => {
+const InputField = ({ label, name, type = "text", value, onChange, required = true, maxLength = 120, minLength }) => {
   const [focused, setFocused] = useState(false);
 
   return (
@@ -24,6 +24,8 @@ const InputField = ({ label, name, type = "text", value, onChange, required = tr
         value={value}
         onChange={onChange}
         required={required}
+        maxLength={maxLength}
+        minLength={minLength}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         className="w-full bg-transparent border-b-2 border-white/5 py-4 outline-none transition-all duration-500 focus:border-accent-blue font-light text-lg"
@@ -70,9 +72,11 @@ const Contact = () => {
         },
         body: JSON.stringify({
           access_key: "f876804c-d8de-4cde-9965-003e943c4719",
-          ...formData,
-          from_name: formData.name, // Helpful for Web3Forms
-          subject: `Nouveau message de ${formData.name}: ${formData.subject}`
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+          from_name: formData.name.trim(),
+          subject: `Nouveau message de ${formData.name.trim()}: ${formData.subject.trim()}`
         }),
       });
 
@@ -80,7 +84,7 @@ const Contact = () => {
 
       if (response.ok && result.success) {
         setStatus("success");
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setFormData({ name: "", email: "", subject: "", message: "", website: "" });
       } else {
         console.error("Web3Forms Error:", result);
         setStatus("error");
@@ -110,7 +114,7 @@ const Contact = () => {
           <h3 className="text-3xl font-black mb-8 uppercase tracking-widest">Travaillons <span className="text-accent-blue font-light italic">Ensemble</span></h3>
           <p className="text-gray-400 mb-12 text-lg font-light leading-relaxed">
             Vous avez une idée visionnaire ? Un projet complexe ? Ou simplement besoin d'une expertise technique de haut niveau ?
-            Je suis là pour transformer vos concepts en expériences numériques exceptionnelles.
+            Je peux vous accompagner dans la réalisation de vos projets web avec les compétences que je développe en frontend et backend.
           </p>
 
           <div className="space-y-6">
@@ -173,12 +177,15 @@ const Contact = () => {
                 <InputField
                   label="Votre Nom"
                   name="name"
+                  maxLength={80}
+                  minLength={2}
                   value={formData.name}
                   onChange={handleChange}
                 />
                 <InputField
                   label="Votre Email"
                   name="email"
+                  maxLength={254}
                   type="email"
                   value={formData.email}
                   onChange={handleChange}
@@ -187,6 +194,8 @@ const Contact = () => {
               <InputField
                 label="Sujet"
                 name="subject"
+                maxLength={120}
+                minLength={3}
                 value={formData.subject}
                 onChange={handleChange}
               />
@@ -197,6 +206,7 @@ const Contact = () => {
                 <textarea
                   name="message"
                   maxLength={3000}
+                  minLength={10}
                   value={formData.message}
                   onChange={handleChange}
                   required
