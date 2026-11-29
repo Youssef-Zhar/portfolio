@@ -55,7 +55,7 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-        setStatus("submitting");
+    setStatus("submitting");
 
     // Honeypot: ignore simple automated submissions without contacting Web3Forms.
     if (formData.website.trim()) {
@@ -85,7 +85,7 @@ const Contact = () => {
         setStatus("success");
         setFormData({ name: "", email: "", subject: "", message: "", website: "" });
       } else {
-        console.error("Web3Forms Error:", result);
+        console.error("Contact API Error:", result);
         setStatus("error");
       }
     } catch (error) {
