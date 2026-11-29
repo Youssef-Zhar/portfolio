@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
+import { motion as Motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import profileImg from '../assets/profile.jpg';
 
 const About = () => {
@@ -35,7 +35,7 @@ const About = () => {
         onDoubleClick={() => console.log("%c🚀 Easter Egg: Passion Innovation Excellence!", "color: #00f2ff; font-size: 20px; font-weight: bold;")}
         className="grid md:grid-cols-2 gap-20 items-center"
       >
-        <motion.div 
+        <Motion.div 
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           style={{
@@ -49,7 +49,7 @@ const About = () => {
           viewport={{ once: true }}
           className="relative group cursor-pointer"
         >
-          <motion.div 
+          <Motion.div 
             animate={{ 
               y: [0, -15, 0],
               rotate: [0, 1, 0]
@@ -66,11 +66,11 @@ const About = () => {
               />
               <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-700"></div>
             </div>
-          </motion.div>
-        </motion.div>
+          </Motion.div>
+        </Motion.div>
 
         <div className="space-y-10">
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -78,10 +78,10 @@ const About = () => {
           >
             <h2 className="text-4xl md:text-7xl font-black mb-2 uppercase tracking-tighter italic">L'Art du <span className="text-accent-blue text-glow">Code</span></h2>
             <div className="h-1 w-20 bg-accent-blue rounded-full"></div>
-          </motion.div>
+          </Motion.div>
 
           <div className="space-y-6 text-gray-400 text-lg md:text-xl font-light leading-relaxed">
-            <motion.p
+            <Motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -89,9 +89,9 @@ const About = () => {
             >
               Je suis <span className="text-white font-bold border-b border-accent-blue/30">Youssef Zhar</span>, un développeur web junior orienté Full Stack, diplômé en Développement Digital, option Développement Web Full-Stack. 
               Je travaille avec <span className="text-white font-bold text-glow">React, Javascript, Laravel, APIs REST, PHP, MySQL, MongoDB</span>, et je construis des applications web en combinant interfaces React, logique backend et bases de données.
-            </motion.p>
+            </Motion.p>
             
-            <motion.div 
+            <Motion.div 
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -99,19 +99,19 @@ const About = () => {
               className="relative p-8 border-l-4 border-accent-blue bg-white/5 rounded-r-3xl italic text-gray-200 shadow-xl"
             >
               "Je ne construis pas seulement des applications, je façonne des expériences numériques."
-            </motion.div>
+            </Motion.div>
 
-            <motion.p
+            <Motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
               viewport={{ once: true }}
             >
               Mon objectif est de créer des interfaces claires et des fonctionnalités utiles, avec une attention particulière à l’expérience utilisateur, à la lisibilité du code et à la fiabilité.
-            </motion.p>
+            </Motion.p>
           </div>
           
-          <motion.div 
+          <Motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
@@ -120,7 +120,7 @@ const About = () => {
           >
             <a href="#projects" className="px-10 py-5 bg-accent-blue text-black hover:bg-white transition-all rounded-full text-xs font-orbitron font-black tracking-[0.3em] shadow-xl shadow-accent-blue/20">VOIR MES TRAVAUX</a>
             <a href="#contact" className="px-10 py-5 glass-card border border-white/10 hover:border-accent-blue/50 transition-all rounded-full text-xs font-orbitron font-black tracking-[0.3em]">REJOINDRE LE PROJET</a>
-          </motion.div>
+          </Motion.div>
         </div>
       </div>
     </section>

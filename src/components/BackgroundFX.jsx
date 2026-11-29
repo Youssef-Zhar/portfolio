@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const BackgroundFX = () => {
   return (
@@ -11,7 +11,7 @@ const BackgroundFX = () => {
       <div className="grid-overlay" />
 
       {/* Moving Gradients */}
-      <motion.div 
+      <Motion.div 
         animate={{
           scale: [1, 1.2, 1],
           x: [0, 100, 0],
@@ -25,7 +25,7 @@ const BackgroundFX = () => {
         className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-accent-blue/5 blur-[150px] rounded-full"
       />
       
-      <motion.div 
+      <Motion.div 
         animate={{
           scale: [1, 1.3, 1],
           x: [0, -80, 0],

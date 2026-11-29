@@ -16,14 +16,13 @@ Ce portfolio est une application frontend conçue pour présenter mon profil et 
 - Vite
 - JavaScript
 - React Router
-- Three.js, React Three Fiber et Drei
 - Framer Motion
 - Tailwind CSS
 - Lucide React
 
 ## Fonctionnalités et sections
 
-Le site présente le parcours, les compétences, les projets, le formulaire de contact et les pages de confidentialité et mentions légales. Il utilise des animations et une scène 3D chargée à proximité de sa section.
+Le site présente le parcours, les compétences, les projets, le formulaire de contact et les pages de confidentialité et mentions légales. Il utilise des animations d’interface légères. Le formulaire de contact passe par une fonction serveur avec limitation du nombre de requêtes.
 
 ## Lancer le projet en local
 
@@ -36,9 +35,14 @@ npm install
 npm run dev
 ```
 
-Vite affiche l'adresse locale dans le terminal.
+Vite affiche l'adresse locale dans le terminal. Cette commande sert à vérifier l’interface frontend ; les fonctions serveur `/api` ne sont pas exécutées par Vite seul. Pour tester le formulaire localement avec sa fonction backend, installez/ouvrez le Vercel CLI et lancez `npx vercel dev` à la racine du projet avec les variables d’environnement configurées.
 
-Pour activer le formulaire de contact, créez un fichier `.env.local` à partir de `.env.example` et renseignez `VITE_WEB3FORMS_ACCESS_KEY` avec votre clé d’accès publique Web3Forms. Ajoutez la même variable dans les paramètres Environment Variables de Vercel pour la production. Les variables préfixées par `VITE_` sont intégrées au code côté navigateur : n’y placez jamais de secret privé.
+Pour activer le formulaire de contact, configurez ces variables côté serveur (fichier `.env.local` en local et Environment Variables dans Vercel) :
+
+- `WEB3FORMS_ACCESS_KEY` : clé Web3Forms utilisée uniquement par la fonction serveur.
+- `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN` : identifiants Redis Upstash pour appliquer une limite atomique de 5 envois par adresse IP sur 15 minutes.
+
+N’utilisez pas le préfixe `VITE_` pour ces variables : elles ne doivent pas être exposées au navigateur. Le formulaire échoue de manière fermée si le service de limitation de débit n’est pas configuré ou indisponible.
 
 ## Vérifications
 
@@ -47,6 +51,8 @@ npm run lint
 npm run build
 npm run preview
 ```
+
+Pour générer le PDF du CV, démarrez d’abord le serveur avec `npm run dev`, puis exécutez `npm run cv:generate` dans un second terminal. Le fichier est enregistré dans `public/CV_Youssef_Zhar.pdf`.
 
 ## Liens
 
