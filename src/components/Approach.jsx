@@ -38,25 +38,25 @@ const Approach = () => {
     {
       icon: Brain,
       title: "Penser",
-      desc: "Analyse approfondie de vos besoins, définition des objectifs et élaboration d'une stratégie technique sur mesure.",
+      desc: "Comprendre le besoin, préciser les objectifs et choisir une approche technique adaptée au projet.",
       step: 1
     },
     {
       icon: PenTool,
       title: "Concevoir",
-      desc: "Création d'interfaces intuitives et esthétiques (UI/UX) pour garantir une expérience utilisateur mémorable.",
+      desc: "Concevoir des interfaces claires, accessibles et adaptées aux différents écrans.",
       step: 2
     },
     {
       icon: Code2,
       title: "Construire",
-      desc: "Développement propre, scalable et performant en utilisant les dernières technologies Full Stack.",
+      desc: "Développer les fonctionnalités frontend et backend avec des technologies adaptées et un code structuré.",
       step: 3
     },
     {
       icon: Rocket,
       title: "Évoluer",
-      desc: "Optimisation continue, déploiement sécurisé et passage à l'échelle pour assurer la pérennité du projet.",
+      desc: "Vérifier le fonctionnement, corriger les problèmes et améliorer progressivement le projet.",
       step: 4
     }
   ];
