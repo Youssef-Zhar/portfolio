@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "cv:generate": "node scripts/generate-cv.js",
-    "test:browser": "node scripts/smoke-test.js"
+    "test:browser": "node scripts/smoke-test.js",
+    "test:api": "node --test api/contact.test.js"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.2.2",
