@@ -106,7 +106,7 @@ const Projects = () => {
       category: "Projet Académique",
       problem: "Développer une plateforme e-commerce complète avec des espaces distincts pour les clients, vendeurs et administrateurs.",
       solution: "Création d'une application full-stack avec React, Laravel et MySQL, incluant l'authentification, la gestion des produits, le panier, les commandes et les tableaux de bord par rôle.",
-      result: "Une plateforme e-commerce organisée autour des rôles Client, Vendeur et Administrateur, avec gestion des commandes, paiements, livraisons, avis et retours.",
+      result: "Démo en ligne avec catalogue, panier et espaces distincts selon le rôle (Client, Vendeur et Administrateur).",
       tags: ["React", "Laravel", "MySQL", "Docker"],
       link: "https://lexigame.vercel.app/"
     },
@@ -115,7 +115,7 @@ const Projects = () => {
       category: "Projet Personnel",
       problem: "Créer une solution full-stack moderne pour la gestion et le traitement réactif des données avec authentification sécurisée.",
       solution: "Mise en place d'un stack MERN (MongoDB, Express, React, Node.js) avec architecture modulaire et API REST réactives.",
-      result: "Déploiement réussi sur Vercel avec des temps de réponse rapides et une interface fluide et responsive.",
+      result: "Démo accessible en ligne. Le chargement de l’interface est vérifié ; les fonctionnalités qui dépendent du backend restent à tester.",
       tags: ["React", "Node.js", "MongoDB", "Express"],
       link: "https://react-sooty-eta.vercel.app/"
     },
