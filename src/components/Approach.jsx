@@ -1,9 +1,9 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Brain, PenTool, Code2, Rocket } from 'lucide-react';
 
 const ApproachStep = ({ icon: Icon, title, desc, step, delay }) => (
-  <motion.div
+  <Motion.div
     initial={{ opacity: 0, y: 50, scale: 0.9 }}
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
     transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
@@ -24,13 +24,13 @@ const ApproachStep = ({ icon: Icon, title, desc, step, delay }) => (
     <div className="absolute bottom-[-10%] right-[-10%] w-40 h-40 bg-accent-blue/5 blur-3xl -z-10 group-hover:bg-accent-blue/15 transition-all duration-700"></div>
     
     {/* Animated Line */}
-    <motion.div 
+    <Motion.div 
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       transition={{ duration: 1, delay: delay + 0.3 }}
       className="absolute bottom-0 left-10 right-10 h-0.5 bg-linear-to-r from-transparent via-accent-blue to-transparent opacity-30"
     />
-  </motion.div>
+  </Motion.div>
 );
 
 const Approach = () => {
