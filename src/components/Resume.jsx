@@ -152,7 +152,7 @@ const Resume = () => {
             {/* Projets */}
             <section>
               <h2 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500 mb-4 flex items-center gap-3">
-                <span className="w-6 h-px bg-gray-300"></span> PROJETS ACADÉMIQUES
+                <span className="w-6 h-px bg-gray-300"></span> PROJETS SÉLECTIONNÉS
               </h2>
               <div className="space-y-6">
                 <div className="group">
