@@ -1,4 +1,3 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -13,48 +12,6 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import LegalNotice from './components/LegalNotice';
 import Resume from './components/Resume';
-
-const CreativeThree = lazy(() => import('./components/CreativeThree'));
-
-function DeferredCreativeThree() {
-  const sectionRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const element = sectionRef.current;
-    if (!element) return undefined;
-
-    if (!('IntersectionObserver' in window)) {
-      setIsVisible(true);
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '300px 0px' },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div ref={sectionRef} className="min-h-[600px]">
-      {isVisible ? (
-        <Suspense fallback={<div className="h-[600px] mb-32 rounded-[3.5rem] glass-card" aria-label="Chargement de la scène 3D" />}>
-          <CreativeThree />
-        </Suspense>
-      ) : (
-        <div className="h-[600px] mb-32" aria-hidden="true" />
-      )}
-    </div>
-  );
-}
 
 function App() {
   return (
@@ -71,7 +28,6 @@ function App() {
                 <About />
                 <Approach />
                 <Skills />
-                <DeferredCreativeThree />
                 <Projects />
                 <Contact />
               </main>
