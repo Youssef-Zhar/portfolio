@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Send, MapPin, Mail, MessageSquare, Phone } from 'lucide-react';
+import { Send, MapPin, Mail } from 'lucide-react';
 
 const InputField = ({ label, name, type = "text", value, onChange, required = true }) => {
   const [focused, setFocused] = useState(false);
@@ -42,7 +42,8 @@ const Contact = () => {
     name: "",
     email: "",
     subject: "",
-    message: ""
+    message: "",
+    website: ""
   });
   const [status, setStatus] = useState("idle"); // idle, submitting, success, error
 
@@ -53,6 +54,12 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("submitting");
+
+    // Honeypot field: silently reject simple automated submissions.
+    if (formData.website.trim()) {
+      setStatus("success");
+      return;
+    }
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -71,7 +78,7 @@ const Contact = () => {
 
       const result = await response.json();
 
-      if (result.success) {
+      if (response.ok && result.success) {
         setStatus("success");
         setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
@@ -117,16 +124,6 @@ const Contact = () => {
               </div>
             </a>
 
-            <a href="https://wa.me/yournumber" className="flex items-center gap-6 p-6 glass-card rounded-3xl border border-white/5 hover:border-emerald-500/30 transition-all group">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-black transition-all">
-                <MessageSquare size={24} />
-              </div>
-              <div>
-                <p className="text-[10px] text-gray-500 uppercase tracking-[0.2em] font-bold">WhatsApp Business</p>
-                <p className="text-lg font-bold text-white">Démarrer une discussion</p>
-              </div>
-            </a>
-
             <div className="flex items-center gap-6 p-6 glass-card rounded-3xl border border-white/5">
               <div className="w-14 h-14 rounded-2xl bg-accent-purple/10 flex items-center justify-center text-accent-purple">
                 <MapPin size={24} />
@@ -158,7 +155,7 @@ const Contact = () => {
                 <Send size={40} />
               </div>
               <h3 className="text-2xl font-black uppercase tracking-widest mb-4">Message Envoyé !</h3>
-              <p className="text-gray-400 mb-8">Merci pour votre message. Je vous répondrai dans les plus brefs délais.</p>
+              <p className="text-gray-400 mb-8">Votre demande a bien été prise en charge par le service de formulaire. Je vous répondrai dans les plus brefs délais.</p>
               <button
                 onClick={() => setStatus("idle")}
                 className="text-accent-blue font-orbitron text-xs tracking-widest uppercase hover:underline"
@@ -168,6 +165,10 @@ const Contact = () => {
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-12">
+              <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+                <label htmlFor="website">Leave this field empty</label>
+                <input id="website" name="website" type="text" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
+              </div>
               <div className="grid md:grid-cols-2 gap-12">
                 <InputField
                   label="Votre Nom"
@@ -195,6 +196,7 @@ const Contact = () => {
                 </label>
                 <textarea
                   name="message"
+                  maxLength={3000}
                   value={formData.message}
                   onChange={handleChange}
                   required
