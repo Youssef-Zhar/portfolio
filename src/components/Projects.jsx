@@ -150,9 +150,9 @@ const Projects = () => {
     {
       title: "ECS Informatique",
       category: "Projet de Stage",
-      problem: "Refondre et moderniser la vitrine web frontend et la section références de l'entreprise ECS Informatique durant mon stage.",
-      solution: "Développement d'une interface frontend moderne et responsive optimisée en HTML5, CSS3 et JavaScript interactif.",
-      result: "Mise en valeur efficace des services et références clients de l'entreprise avec une expérience utilisateur fluide.",
+      problem: "Intégrer et améliorer des pages frontend du site existant d’ECS Informatique durant mon stage.",
+      solution: "Intégration de pages web avec HTML, CSS, Bootstrap, JavaScript et jQuery sur le site existant.",
+      result: "Amélioration de la présentation de certaines pages et de leur adaptation aux différents écrans.",
       tags: ["HTML", "CSS", "JavaScript", "Frontend"],
       link: "https://ecs-informatique-git-main-youusef-zhrs-projects.vercel.app/"
     },
