@@ -48,7 +48,7 @@ npm run preview
 
 ## Liens
 
-- **Portfolio :** https://portfolio-beta-one-jyc1duef6.vercel.app/
+- **Portfolio :** https://portfolio-beta-one-jyc1duefh6.vercel.app/
 - **GitHub :** https://github.com/Youssef-Zhar
 - **LinkedIn :** https://linkedin.com/in/youssef-zhar-a758853aa/
 
