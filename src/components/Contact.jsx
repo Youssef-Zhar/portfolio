@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { Send, MapPin, Mail } from 'lucide-react';
 
 const InputField = ({ label, name, type = "text", value, onChange, required = true, maxLength = 120, minLength }) => {
@@ -7,7 +7,7 @@ const InputField = ({ label, name, type = "text", value, onChange, required = tr
 
   return (
     <div className="relative group">
-      <motion.label
+      <Motion.label
         initial={false}
         animate={{
           y: (focused || value) ? -28 : 0,
@@ -17,7 +17,7 @@ const InputField = ({ label, name, type = "text", value, onChange, required = tr
         className="absolute left-0 top-4 text-gray-400 pointer-events-none transition-colors duration-300 font-orbitron text-xs tracking-widest uppercase"
       >
         {label}
-      </motion.label>
+      </Motion.label>
       <input
         type={type}
         name={name}
@@ -30,7 +30,7 @@ const InputField = ({ label, name, type = "text", value, onChange, required = tr
         onBlur={() => setFocused(false)}
         className="w-full bg-transparent border-b-2 border-white/5 py-4 outline-none transition-all duration-500 focus:border-accent-blue font-light text-lg"
       />
-      <motion.div
+      <Motion.div
         initial={{ scaleX: 0 }}
         animate={{ scaleX: focused ? 1 : 0 }}
         className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent-blue origin-left shadow-[0_0_15px_rgba(0,242,255,0.5)]"
@@ -104,7 +104,7 @@ const Contact = () => {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-16 items-start">
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
@@ -138,9 +138,9 @@ const Contact = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </Motion.div>
 
-        <motion.div
+        <Motion.div
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
@@ -150,7 +150,7 @@ const Contact = () => {
           <div className="absolute -top-10 -right-10 w-40 h-40 bg-accent-blue/5 blur-3xl -z-10 group-hover:bg-accent-blue/10 transition-all duration-700"></div>
 
           {status === "success" ? (
-            <motion.div
+            <Motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               className="text-center py-20"
@@ -166,7 +166,7 @@ const Contact = () => {
               >
                 Envoyer un autre message
               </button>
-            </motion.div>
+            </Motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-12">
               <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
@@ -216,7 +216,7 @@ const Contact = () => {
                 ></textarea>
               </div>
 
-              <motion.button
+              <Motion.button
                 type="submit"
                 disabled={status === "submitting"}
                 whileHover={{ scale: 1.02, boxShadow: "0 0 40px rgba(0, 242, 255, 0.4)" }}
@@ -224,12 +224,12 @@ const Contact = () => {
                 className={`w-full py-6 bg-accent-blue text-black rounded-full font-orbitron font-black text-xs tracking-[0.4em] hover:bg-white transition-all shadow-xl shadow-accent-blue/10 relative overflow-hidden group/btn ${status === "submitting" ? "opacity-50 cursor-not-allowed" : ""}`}
               >
                 {status === "submitting" ? "ENVOI EN COURS..." : "ENVOYER LE MESSAGE"}
-                <motion.div
+                <Motion.div
                   animate={{ x: ["-100%", "200%"] }}
                   transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
                   className="absolute top-0 left-0 w-1/3 h-full bg-white/20 skew-x-12 z-0"
                 />
-              </motion.button>
+              </Motion.button>
 
               {status === "error" && (
                 <p className="text-red-500 text-xs text-center font-orbitron uppercase tracking-widest mt-4">
@@ -238,7 +238,7 @@ const Contact = () => {
               )}
             </form>
           )}
-        </motion.div>
+        </Motion.div>
       </div>
     </section>
   );
