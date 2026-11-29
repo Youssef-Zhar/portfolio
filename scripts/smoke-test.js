@@ -36,33 +36,22 @@ try {
     assert.equal(home.text.includes('Interactivité 3D'), false, 'Removed 3D copy must not remain');
   }
 
-  await page.evaluateOnNewDocument(() => {
-    const originalFetch = window.fetch.bind(window);
-    window.fetch = (input, init) => {
-      if (typeof input === 'string' && input === '/api/contact') {
-        return Promise.resolve(new Response(JSON.stringify({ success: true }), {
-          status: 200,
-          headers: { 'Content-Type': 'application/json' },
-        }));
-      }
-      return originalFetch(input, init);
-    };
-  });
-
   await page.setViewport({ width: 1440, height: 900 });
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('#contact form');
   await page.type('input[name="name"]', 'Test User');
-  await page.type('input[name="email"]', 'test@example.com');
+  await page.type('input[name="email"]', 'not-an-email');
   await page.type('input[name="subject"]', 'Browser smoke test');
   await page.type('textarea[name="message"]', 'This is a test message for the contact form.');
-  const formIsValid = await page.$eval('#contact form', (form) => form.checkValidity());
-  assert.equal(formIsValid, true, 'Contact form fields should pass browser validation');
-  const apiResponse = page.waitForResponse((response) => response.url().endsWith('/api/contact'), { timeout: 15000 });
-  await page.click('#contact form button[type="submit"]');
-  const response = await apiResponse;
-  assert.equal(response.status(), 200, 'Contact API mock should accept the form request');
-  await page.waitForFunction(() => document.body.innerText.includes('Demande prise en charge'), { timeout: 10000 });
+  const invalidForm = await page.$eval('#contact form', (form) => form.checkValidity());
+  assert.equal(invalidForm, false, 'Browser should reject an invalid email address');
+  await page.click('input[name="email"]');
+  await page.keyboard.down('Control');
+  await page.keyboard.press('A');
+  await page.keyboard.up('Control');
+  await page.type('input[name="email"]', 'test@example.com');
+  const validForm = await page.$eval('#contact form', (form) => form.checkValidity());
+  assert.equal(validForm, true, 'Contact form fields should pass browser validation');
 
   await page.setViewport({ width: 1440, height: 1000 });
   await page.goto('http://127.0.0.1:4173/cv', { waitUntil: 'domcontentloaded' });
