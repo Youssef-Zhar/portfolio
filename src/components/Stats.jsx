@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const Stats = () => {
   const stats = [
@@ -13,7 +13,7 @@ const Stats = () => {
     <section className="py-20" aria-label="Repères du parcours">
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
         {stats.map((stat, index) => (
-          <motion.div
+          <Motion.div
             key={stat.label}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -28,7 +28,7 @@ const Stats = () => {
             <p className="relative text-gray-500 text-[10px] md:text-xs uppercase tracking-[0.25em] font-bold font-orbitron">
               {stat.label}
             </p>
-          </motion.div>
+          </Motion.div>
         ))}
       </div>
     </section>
