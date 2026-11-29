@@ -1,46 +1,19 @@
 import React from 'react';
-import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ExternalLink, Trophy, Lightbulb, Target, ArrowUpRight } from 'lucide-react';
 
 const ProjectCard = ({ title, category, problem, solution, result, tags, link, index }) => {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const mouseXSpring = useSpring(x);
-  const mouseYSpring = useSpring(y);
-  
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["15deg", "-15deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-15deg", "15deg"]);
-  
-  const shadowX = useTransform(mouseXSpring, [-0.5, 0.5], [20, -20]);
-  const shadowY = useTransform(mouseYSpring, [-0.5, 0.5], [20, -20]);
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const xPct = (e.clientX - rect.left) / rect.width - 0.5;
-    const yPct = (e.clientY - rect.top) / rect.height - 0.5;
-    x.set(xPct);
-    y.set(yPct);
-  };
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 100 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, delay: index * 0.2, ease: [0.22, 1, 0.36, 1] }}
       viewport={{ once: true, margin: "-100px" }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => { x.set(0); y.set(0); }}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
       className="group relative bg-[#0a0a0a]/50 backdrop-blur-xl border border-white/5 rounded-[3.5rem] overflow-hidden p-10 md:p-16 mb-20 last:mb-0 hover:border-accent-blue/20 transition-colors duration-700"
     >
-      {/* Dynamic Interaction Shadow */}
-      <motion.div 
-        style={{ x: shadowX, y: shadowY }}
-        className="absolute inset-0 bg-accent-blue/5 blur-[120px] -z-10 group-hover:bg-accent-blue/10 transition-all duration-700"
-      />
       
       <div className="grid lg:grid-cols-2 gap-16 items-center">
-        <div style={{ transform: "translateZ(60px)" }} className="space-y-8">
+        <div className="space-y-8">
           <div className="flex items-center justify-between gap-4 mb-2">
             <div className="flex items-center gap-4">
               <span className="text-accent-blue font-orbitron font-black text-6xl opacity-10 group-hover:opacity-30 transition-opacity">0{index + 1}</span>
@@ -104,7 +77,6 @@ const ProjectCard = ({ title, category, problem, solution, result, tags, link, i
 
         <div 
           className="relative aspect-square md:aspect-video rounded-[2.5rem] overflow-hidden glass border border-white/10 group-hover:rotate-1 group-hover:scale-[1.02] transition-all duration-1000 ease-[0.22,1,0.36,1] flex items-center justify-center" 
-          style={{ transform: "translateZ(100px)" }}
         >
           <div className="absolute inset-0 bg-linear-to-br from-accent-blue/20 to-accent-purple/20 mix-blend-overlay opacity-50 group-hover:opacity-80 transition-opacity"></div>
           <div className="text-center p-8">
