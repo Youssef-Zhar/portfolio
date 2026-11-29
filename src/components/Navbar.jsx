@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Code, Layout, Cpu, Briefcase, Mail, Github, Linkedin, MessageSquare, Compass, Eye, Zap, FileJson } from 'lucide-react';
+import { ChevronDown, Code, Layout, Cpu, Briefcase, Mail, Github, Linkedin, Compass, Eye, Zap, FileJson } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const NavItem = ({ title, items }) => {
