@@ -4,7 +4,7 @@ const RATE_LIMIT = 5;
 const WINDOW_SECONDS = 15 * 60;
 
 function sendJson(res, status, payload) {
-  res.status(status).setHeader('Content-Type', 'application/json').json(payload);
+  res.status(status).json(payload);
 }
 
 function validEmail(value) {
@@ -55,10 +55,11 @@ export default async function handler(req, res) {
     return sendJson(res, 400, { success: false, message: 'Invalid form data' });
   }
 
+  const realIp = req.headers['x-real-ip'];
   const forwardedFor = req.headers['x-forwarded-for'];
-  const ip = typeof forwardedFor === 'string'
-    ? forwardedFor.split(',')[0].trim()
-    : req.socket?.remoteAddress;
+  const ip = (typeof realIp === 'string' && realIp.trim())
+    ? realIp.trim()
+    : (typeof forwardedFor === 'string' ? forwardedFor.split(',')[0].trim() : req.socket?.remoteAddress);
   if (!ip) return sendJson(res, 400, { success: false, message: 'Unable to identify request source' });
 
   try {
