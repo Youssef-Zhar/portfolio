@@ -2,7 +2,8 @@ import { motion } from 'framer-motion';
 
 const Stats = () => {
   const stats = [
-    { value: '3', label: 'Projets présentés', color: 'from-accent-blue to-transparent' },
+    { value: '4', label: 'Projets présentés', color: 'from-accent-blue to-transparent' },
+
     { value: '2026', label: 'Diplôme DTS', color: 'from-accent-purple to-transparent' },
     { value: '1', label: 'Stage professionnel', color: 'from-emerald-500 to-transparent' },
 
@@ -10,7 +11,7 @@ const Stats = () => {
 
   return (
     <section className="py-20" aria-label="Repères du parcours">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
         {stats.map((stat, index) => (
           <motion.div
             key={stat.label}
