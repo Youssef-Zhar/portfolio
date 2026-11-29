@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import profileImg from '../assets/profile.jpg';
 
@@ -87,8 +87,8 @@ const About = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               viewport={{ once: true }}
             >
-              Je suis <span className="text-white font-bold border-b border-accent-blue/30">Youssef Zhar</span>, un développeur Full Stack et technologue créatif passionné par l'innovation technique. 
-              Spécialisé en <span className="text-white font-bold text-glow">React, Javascript, Laravel, APIs REST, PHP, MySQL, MongoDB</span>, je fusionne la rigueur du développement système avec la magie de l'interactivité 3D.
+              Je suis <span className="text-white font-bold border-b border-accent-blue/30">Youssef Zhar</span>, un développeur web junior orienté Full Stack, diplômé en Développement Digital, option Développement Web Full-Stack. 
+              Je travaille avec <span className="text-white font-bold text-glow">React, Javascript, Laravel, APIs REST, PHP, MySQL, MongoDB</span>, et je construis des applications web en combinant interfaces React, logique backend et bases de données.
             </motion.p>
             
             <motion.div 
